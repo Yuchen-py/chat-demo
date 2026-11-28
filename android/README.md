@@ -125,7 +125,7 @@ python tools/downgrade_js.py --apply    # 写回 assets 副本
 
 ```bash
 # 需要 Pillow（pip install pillow）
-python tools/trim_archive.py deepseek_data-2026-11-28.zip deepseek-lite.zip --max-edge 1024 --quality 80
+python tools/trim_archive.py deepseek_data.zip deepseek-lite.zip --max-edge 1024 --quality 80
 ```
 
 只改 `_files/` 下的图片（长边 ≤1024，转 JPEG 80），会话 JSON / manifest / 索引原样保留。
