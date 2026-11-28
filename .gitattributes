@@ -9,4 +9,8 @@
 
 *.png binary
 *.jpg binary
+*.ico binary
 *.apk binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
