@@ -1,0 +1,31 @@
+# 构建产物与缓存
+android/build/
+android/dist/
+android/build.log
+
+# 由 tools/sync_web.py 在构建时从仓库根目录生成的网页副本，不入库
+android/app/src/main/assets/www/
+
+# 签名材料（每台机器本地生成，不要提交）
+android/keystore/
+*.keystore
+*.jks
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 依赖与工具缓存
+node_modules/
+.pnpm-store/
+
+# 本地调试脚本与截图
+.work/
+*.log
+
+# Python 缓存
+__pycache__/
+*.pyc

@@ -1,0 +1,518 @@
+/* =============================================================
+   DeepSeek · 纯黑白主题 + 移动端适配
+   -------------------------------------------------------------
+   说明：本文件只覆盖视觉层（颜色 / 间距 / 触摸尺寸 / 安全区），
+   不修改任何 DOM 结构、事件绑定或业务逻辑。
+   由 index.html 在主样式之后引入，仅靠 CSS 级联生效。
+   ============================================================= */
+
+/* ---------- 1. 静态色板全部转为纯中性灰（去掉蓝/绿/琥珀/红） ---------- */
+body,
+body[data-ds-dark-theme] {
+  --dsw-static-neutral-bluish-00: #ffffff;
+  --dsw-static-neutral-bluish-50: #f7f7f7;
+  --dsw-static-neutral-bluish-60: #f5f5f5;
+  --dsw-static-neutral-bluish-75: #ededed;
+  --dsw-static-neutral-bluish-100: #e8e8e8;
+  --dsw-static-neutral-bluish-150: #e5e5e5;
+  --dsw-static-neutral-bluish-200: #dfdfdf;
+  --dsw-static-neutral-bluish-300: #cccccc;
+  --dsw-static-neutral-bluish-400: #ababab;
+  --dsw-static-neutral-bluish-600: #808080;
+  --dsw-static-neutral-bluish-700: #5f5f5f;
+  --dsw-static-neutral-bluish-750: #424242;
+  --dsw-static-neutral-bluish-800: #333333;
+  --dsw-static-neutral-bluish-850: #2b2b2b;
+  --dsw-static-neutral-bluish-900: #1a1a1a;
+  --dsw-static-neutral-bluish-950: #141414;
+  --dsw-static-neutral-bluish-1000: #0d0d0d;
+  --dsw-static-neutral-100: #f0f0f0;
+  --dsw-static-neutral-300: #d4d4d4;
+  --dsw-static-neutral-550: #616161;
+  --dsw-static-neutral-850: #212121;
+  --dsw-static-blue-50: #f2f2f2;
+  --dsw-static-blue-100: #e6e6e6;
+  --dsw-static-blue-200: #d9d9d9;
+  --dsw-static-blue-300: #c4c4c4;
+  --dsw-static-blue-400: #9a9a9a;
+  --dsw-static-blue-450: #8c8c8c;
+  --dsw-static-blue-500: #1a1a1a;
+  --dsw-static-blue-600: #5c5c5c;
+  --dsw-static-blue-800: #3a3a3a;
+  --dsw-static-blue-900: #262626;
+  --dsw-static-green-100: #ededed;
+  --dsw-static-green-400: #8c8c8c;
+  --dsw-static-green-500: #595959;
+  --dsw-static-green-900: #262626;
+  --dsw-static-amber-100: #f0f0f0;
+  --dsw-static-amber-400: #8c8c8c;
+  --dsw-static-amber-500: #6e6e6e;
+  --dsw-static-amber-600: #5a5a5a;
+  --dsw-static-amber-900: #262626;
+  --dsw-static-red-400: #6b6b6b;
+  --dsw-static-red-600: #1a1a1a;
+}
+
+/* ---------- 2. 浅色主题：白底 + 纯黑主色 ---------- */
+body {
+  --dsw-alias-bg-base: #ffffff;
+  --dsw-alias-bg-layer-2: #ffffff;
+  --dsw-alias-bg-layer-3: #ffffff;
+  --dsw-alias-bg-skeleton: rgba(0, 0, 0, 0.05);
+  --dsw-alias-border-inverted: transparent;
+  --dsw-alias-border-l1: rgba(0, 0, 0, 0.07);
+  --dsw-alias-border-l2-darkmode-thin: rgba(0, 0, 0, 0.08);
+  --dsw-alias-border-l2: rgba(0, 0, 0, 0.1);
+  --dsw-alias-border-l3: rgba(0, 0, 0, 0.14);
+  --dsw-alias-brand-primary: #000000;
+  --dsw-alias-brand-primary-invert: #000000;
+  --dsw-alias-brand-text: #000000;
+  --dsw-alias-button-primary-fill: #000000;
+  --dsw-alias-button-primary-hover: #2e2e2e;
+  --dsw-alias-button-contrast-fill: #1a1a1a;
+  --dsw-alias-button-elevated-fill: #ffffff;
+  --dsw-alias-button-ghost-active-border: #000000;
+  --dsw-alias-button-ghost-active-fill: #ececec;
+  --dsw-alias-button-ghost-active-hover: #e2e2e2;
+  --dsw-alias-interactive-bg-active: rgba(0, 0, 0, 0.1);
+  --dsw-alias-interactive-bg-hover: rgba(0, 0, 0, 0.05);
+  --dsw-alias-interactive-bg-hover-accent: rgba(0, 0, 0, 0.12);
+  --dsw-alias-interactive-bg-hover-danger: rgba(0, 0, 0, 0.06);
+  --dsw-alias-label-primary: #0a0a0a;
+  --dsw-alias-label-secondary: #4d4d4d;
+  --dsw-alias-label-tertiary: #6b6b6b;
+  --dsw-alias-label-caption: #8c8c8c;
+  --dsw-alias-label-dimmed: #d4d4d4;
+  --dsw-alias-label-primary-foreground: #ffffff;
+  --dsw-alias-label-primary-inverted: #ffffff;
+  --dsw-alias-markdown-citation: #ececec;
+  --dsw-alias-markdown-code-block: #f7f7f7;
+  --dsw-alias-markdown-code-block-banner: #efefef;
+  --dsw-alias-markdown-inline-code: #ececec;
+  --dsw-alias-markdown-placeholder: #f2f2f2;
+  --dsw-alias-markdown-tag: #ededed;
+  --dsw-alias-state-error-primary: #0a0a0a;
+  --dsw-alias-state-error-secondary: #6b6b6b;
+  --dsw-alias-toast-bg: #1a1a1a;
+  --dsw-alias-tooltip-bg: #262626;
+  --dsw-specific-bubble: #f0f0f0;
+  --dsw-specific-input-major: #ffffff;
+  --dsw-specific-login-input: #f5f5f5;
+  --dsw-specific-menu: #ffffff;
+  --dsw-specific-selector: #ededed;
+  --dsw-specific-sidebar-fill: #f7f7f7;
+  --dsw-specific-sidebar-nav-item-active-accent: #e6e6e6;
+  --dsw-specific-sidebar-nav-item-hover: #efefef;
+  --dsw-shadow-lv3: 0 0 1px 0 rgba(0, 0, 0, 0.16), 0 0 4px 0 rgba(0, 0, 0, 0.03),
+    0 12px 32px 0 rgba(0, 0, 0, 0.1);
+  --scroll-color: rgba(0, 0, 0, 0.1);
+  --scroll-color-hover: rgba(0, 0, 0, 0.2);
+  color-scheme: light;
+}
+
+/* ---------- 3. 深色主题：纯黑底 + 白色主色 ---------- */
+body[data-ds-dark-theme] {
+  --dsw-alias-bg-base: #000000;
+  --dsw-alias-bg-layer-2: #111111;
+  --dsw-alias-bg-layer-3: #191919;
+  --dsw-alias-bg-skeleton: rgba(255, 255, 255, 0.08);
+  --dsw-alias-border-inverted: rgba(255, 255, 255, 0.06);
+  --dsw-alias-border-l1: rgba(255, 255, 255, 0.07);
+  --dsw-alias-border-l2-darkmode-thin: rgba(255, 255, 255, 0.07);
+  --dsw-alias-border-l2: rgba(255, 255, 255, 0.13);
+  --dsw-alias-border-l3: rgba(255, 255, 255, 0.18);
+  --dsw-alias-brand-primary: #f2f2f2;
+  --dsw-alias-brand-primary-invert: #f2f2f2;
+  --dsw-alias-brand-text: #ffffff;
+  --dsw-alias-button-primary-fill: #f2f2f2;
+  --dsw-alias-button-primary-hover: #d9d9d9;
+  --dsw-alias-button-contrast-fill: #f2f2f2;
+  --dsw-alias-button-elevated-fill: #1a1a1a;
+  --dsw-alias-button-ghost-active-border: #d0d0d0;
+  --dsw-alias-button-ghost-active-fill: #262626;
+  --dsw-alias-button-ghost-active-hover: #303030;
+  --dsw-alias-interactive-bg-active: rgba(255, 255, 255, 0.14);
+  --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.08);
+  --dsw-alias-interactive-bg-hover-accent: rgba(255, 255, 255, 0.22);
+  --dsw-alias-interactive-bg-hover-danger: rgba(255, 255, 255, 0.1);
+  --dsw-alias-label-primary: #f2f2f2;
+  --dsw-alias-label-secondary: #c4c4c4;
+  --dsw-alias-label-tertiary: #9a9a9a;
+  --dsw-alias-label-caption: #7a7a7a;
+  --dsw-alias-label-dimmed: #3d3d3d;
+  --dsw-alias-label-primary-foreground: #0a0a0a;
+  --dsw-alias-label-primary-inverted: #0a0a0a;
+  --dsw-alias-markdown-citation: #262626;
+  --dsw-alias-markdown-code-block: #0f0f0f;
+  --dsw-alias-markdown-code-block-banner: #1a1a1a;
+  --dsw-alias-markdown-inline-code: #1f1f1f;
+  --dsw-alias-markdown-placeholder: #1f1f1f;
+  --dsw-alias-markdown-tag: #1f1f1f;
+  --dsw-alias-state-error-primary: #f2f2f2;
+  --dsw-alias-state-error-secondary: #9a9a9a;
+  --dsw-alias-toast-bg: #2b2b2b;
+  --dsw-alias-tooltip-bg: #2b2b2b;
+  --dsw-specific-bubble: #1f1f1f;
+  --dsw-specific-input-major: #141414;
+  --dsw-specific-login-input: #111111;
+  --dsw-specific-menu: #191919;
+  --dsw-specific-selector: #262626;
+  --dsw-specific-sidebar-fill: #0a0a0a;
+  --dsw-specific-sidebar-nav-item-active-accent: #262626;
+  --dsw-specific-sidebar-nav-item-hover: #1a1a1a;
+  --dsw-shadow-lv3: 0 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 4px 0 rgba(0, 0, 0, 0.4),
+    0 12px 32px 0 rgba(0, 0, 0, 0.6);
+  --scroll-color: rgba(255, 255, 255, 0.16);
+  --scroll-color-hover: rgba(255, 255, 255, 0.26);
+  color-scheme: dark;
+}
+
+/* 页面底色（避免滚动/启动时露出系统白底或彩色背景） */
+html {
+  background-color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    background-color: #000000;
+  }
+}
+
+/* ---------- 4. 代码高亮：浅色主题（灰度梯度 + 字重/斜体区分） ---------- */
+body.light .md-code-block .token {
+  color: #1a1a1a !important;
+}
+body.light .md-code-block .token.comment,
+body.light .md-code-block .token.prolog,
+body.light .md-code-block .token.doctype,
+body.light .md-code-block .token.cdata {
+  color: #8c8c8c !important;
+  font-style: italic;
+}
+body.light .md-code-block .token.punctuation,
+body.light .md-code-block .token.operator,
+body.light .md-code-block .token.entity {
+  color: #5a5a5a !important;
+}
+body.light .md-code-block .token.keyword,
+body.light .md-code-block .token.atrule,
+body.light .md-code-block .token.important,
+body.light .md-code-block .token.rule {
+  color: #000000 !important;
+  font-weight: 700;
+}
+body.light .md-code-block .token.tag,
+body.light .md-code-block .token.selector,
+body.light .md-code-block .token.attr-name,
+body.light .md-code-block .token.class-name,
+body.light .md-code-block .token.builtin,
+body.light .md-code-block .token.decorator,
+body.light .md-code-block .token.function {
+  color: #0a0a0a !important;
+}
+body.light .md-code-block .token.string,
+body.light .md-code-block .token.char,
+body.light .md-code-block .token.attr-value,
+body.light .md-code-block .token.regex,
+body.light .md-code-block .token.inserted {
+  color: #3d3d3d !important;
+}
+body.light .md-code-block .token.number,
+body.light .md-code-block .token.boolean,
+body.light .md-code-block .token.constant,
+body.light .md-code-block .token.symbol,
+body.light .md-code-block .token.literal,
+body.light .md-code-block .token.unit {
+  color: #262626 !important;
+}
+body.light .md-code-block .token.variable,
+body.light .md-code-block .token.property,
+body.light .md-code-block .token.parameter {
+  color: #333333 !important;
+}
+body.light .md-code-block .token.url,
+body.light .md-code-block .token.url-link {
+  color: #000000 !important;
+  text-decoration: underline;
+}
+body.light .md-code-block .token.deleted {
+  color: #8c8c8c !important;
+  text-decoration: line-through;
+}
+body.light .md-code-block div.code-toolbar > .toolbar .toolbar-item > a {
+  color: #ffffff !important;
+  background: #000000 !important;
+}
+body.light .md-code-block div.code-toolbar > .toolbar .toolbar-item > span {
+  color: #0a0a0a !important;
+  background: #d9d9d9 !important;
+}
+body.light .md-code-block pre.diff-highlight > code .token.token.inserted:not(.prefix),
+body.light .md-code-block pre > code.diff-highlight .token.token.inserted:not(.prefix) {
+  background-color: rgba(0, 0, 0, 0.06) !important;
+}
+body.light .md-code-block pre.diff-highlight > code .token.token.deleted:not(.prefix),
+body.light .md-code-block pre > code.diff-highlight .token.token.deleted:not(.prefix) {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ---------- 5. 代码高亮：深色主题 ---------- */
+body.dark .md-code-block .token {
+  color: #eaeaea !important;
+}
+body.dark .md-code-block .token.comment,
+body.dark .md-code-block .token.prolog,
+body.dark .md-code-block .token.doctype,
+body.dark .md-code-block .token.cdata {
+  color: #8c8c8c !important;
+  font-style: italic;
+}
+body.dark .md-code-block .token.punctuation,
+body.dark .md-code-block .token.operator,
+body.dark .md-code-block .token.entity {
+  color: #b8b8b8 !important;
+}
+body.dark .md-code-block .token.keyword,
+body.dark .md-code-block .token.atrule,
+body.dark .md-code-block .token.important,
+body.dark .md-code-block .token.rule {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+body.dark .md-code-block .token.tag,
+body.dark .md-code-block .token.selector,
+body.dark .md-code-block .token.attr-name,
+body.dark .md-code-block .token.class-name,
+body.dark .md-code-block .token.builtin,
+body.dark .md-code-block .token.decorator,
+body.dark .md-code-block .token.function {
+  color: #f5f5f5 !important;
+}
+body.dark .md-code-block .token.string,
+body.dark .md-code-block .token.char,
+body.dark .md-code-block .token.attr-value,
+body.dark .md-code-block .token.regex,
+body.dark .md-code-block .token.inserted {
+  color: #c9c9c9 !important;
+}
+body.dark .md-code-block .token.number,
+body.dark .md-code-block .token.boolean,
+body.dark .md-code-block .token.constant,
+body.dark .md-code-block .token.symbol,
+body.dark .md-code-block .token.literal,
+body.dark .md-code-block .token.unit {
+  color: #dedede !important;
+}
+body.dark .md-code-block .token.variable,
+body.dark .md-code-block .token.property,
+body.dark .md-code-block .token.parameter {
+  color: #c9c9c9 !important;
+}
+body.dark .md-code-block .token.url,
+body.dark .md-code-block .token.url-link {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+body.dark .md-code-block .token.deleted {
+  color: #8c8c8c !important;
+  text-decoration: line-through;
+}
+body.dark .md-code-block div.code-toolbar > .toolbar .toolbar-item > a {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+body.dark .md-code-block div.code-toolbar > .toolbar .toolbar-item > span {
+  color: #000000 !important;
+  background: #6b6b6b !important;
+}
+body.dark .md-code-block pre.diff-highlight > code .token.token.inserted:not(.prefix),
+body.dark .md-code-block pre > code.diff-highlight .token.token.inserted:not(.prefix) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+body.dark .md-code-block pre.diff-highlight > code .token.token.deleted:not(.prefix),
+body.dark .md-code-block pre > code.diff-highlight .token.token.deleted:not(.prefix) {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+/* 行高亮 / 行号等零散色块在深色下也有蓝调，统一转灰 */
+body.dark .md-code-block .line-highlight.line-highlight {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 70%, rgba(255, 255, 255, 0.1)) !important;
+  box-shadow: none !important;
+}
+body.dark .md-code-block .line-highlight.line-highlight:before,
+body.dark .md-code-block .line-highlight.line-highlight[data-end]:after {
+  color: #000000 !important;
+  background-color: #d4d4d4 !important;
+  box-shadow: none !important;
+}
+body.dark .md-code-block .line-numbers.line-numbers .line-numbers-rows {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+body.dark .md-code-block .line-numbers .line-numbers-rows > span:before,
+body.dark .md-code-block .command-line .command-line-prompt > span:before {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+body.dark .md-code-block .command-line .command-line-prompt {
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+body.dark .md-code-block pre[id].linkable-line-numbers.linkable-line-numbers span.line-numbers-rows > span:hover:before {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ---------- 6. 细节：选区、链接、图表、错误态 ---------- */
+body.light ::selection {
+  background: #000000;
+  color: #ffffff;
+}
+body.dark ::selection {
+  background: #ffffff;
+  color: #000000;
+}
+/* Markdown 链接：黑白下用下划线保证可辨识 */
+.ds-markdown a:not(.ds-a) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* 由 JS 生成配色的流程图 / 语法图统一转灰度 */
+.md-mermaid-diagram > svg,
+.md-mermaid-diagram svg {
+  filter: grayscale(1);
+}
+/* 删除类操作用加粗 + 边框表达破坏性，替代原来的红色 */
+body.light .ds-button-danger,
+body.light button.danger {
+  color: #000000;
+}
+
+/* =============================================================
+   7. 移动端适配（<= 767px，与主样式同一断点）
+   ============================================================= */
+@media not all and (min-width: 768px) {
+  /* 顶部安全区：刘海 / 状态栏 / 挖孔屏 */
+  .header-cf83dc {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 60px;
+    padding-top: env(safe-area-inset-top);
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  /* 主内容区左右安全区（横屏刘海机型） */
+  .welcome-_1f155 {
+    padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(16px, env(safe-area-inset-left));
+  }
+
+  /* 侧栏改为覆盖式浮层：不再把聊天区挤成窄条 */
+  .sider-ac14ac.mobile-ac14ac {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.32);
+  }
+  body[data-ds-dark-theme] .sider-ac14ac.mobile-ac14ac {
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.62);
+  }
+
+  /* 图标按钮（原 34×34）的触控区扩到约 40×40。
+     用伪元素向外扩，不改元素自身的布局尺寸 —— 否则输入区实测宽度变大，
+     应用会以为空间不够，自动把「深度思考 / 智能搜索」折叠成纯图标。 */
+  button[aria-label="语音输入"],
+  button[aria-label="Voice input"],
+  button[aria-label="上传文件"],
+  button[aria-label="Upload files"],
+  button[aria-label="发送"],
+  button[aria-label="Send"],
+  button[aria-label="停止生成"],
+  button[aria-label="Stop generating"] {
+    position: relative;
+  }
+
+  button[aria-label="语音输入"]::after,
+  button[aria-label="Voice input"]::after,
+  button[aria-label="上传文件"]::after,
+  button[aria-label="Upload files"]::after,
+  button[aria-label="发送"]::after,
+  button[aria-label="Send"]::after,
+  button[aria-label="停止生成"]::after,
+  button[aria-label="Stop generating"]::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 12px;
+  }
+
+  /* 去掉移动端 300ms 点击延迟与双击缩放 */
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+
+  /* 顶部/侧栏的边栏开关手指更好点：44×44（只影响页头和侧栏，不动输入区测量） */
+  button[aria-label="打开边栏"],
+  button[aria-label="Open sidebar"],
+  button[aria-label="收起边栏"],
+  button[aria-label="Close sidebar"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* 表单字号 >= 16px，避免输入框聚焦时页面被自动放大 */
+  .textarea-ed6f47,
+  textarea,
+  input {
+    font-size: max(16px, 1em);
+  }
+
+  /* 底部声明文字过小，适当放大 */
+  .caveat-_1f155 {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* 设置面板贴底时使用动态视口高度，避免被浏览器地址栏遮挡 */
+  .dialog-_85c1b {
+    max-height: calc(100dvh - 64px);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   8) 老 WebView 兜底
+   dvh 要到 Chrome 108 才有；安卓 7/8 自带的 WebView、或用户长期没升级
+   WebView 时，上面 height:var(--app-viewport-height,100dvh) 那条会整条失效，
+   这里退回 vh，保证整屏布局不会塌。
+   --------------------------------------------------------------------------- */
+@supports not (height: 100dvh) {
+  @media not all and (min-width: 768px) {
+    .frame-_9fdf5 {
+      height: 100vh;
+    }
+
+    .dialog-_85c1b {
+      max-height: calc(100vh - 64px);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   9) 深色下的「浅底深字」修正
+   原设计里主按钮、危险按钮是「蓝底/红底 + 白字」，换成黑白后底色变浅，
+   但组件内部的前景色仍写死为白色，会出现白字压浅底。这里把这几处补成黑字。
+   --------------------------------------------------------------------------- */
+body[data-ds-dark-theme] .sendButton-ed6f47,
+body[data-ds-dark-theme] .danger-_074b8,
+body[data-ds-dark-theme] .mobileConfirm-_85c1b {
+  color: #000;
+}
+
+body[data-ds-dark-theme] .danger-_074b8 .glyph-_1bdad,
+body[data-ds-dark-theme] .mobileConfirm-_85c1b .glyph-_1bdad,
+body[data-ds-dark-theme] .sendButton-ed6f47 .glyph-_1bdad {
+  color: #000;
+  fill: #000;
+}

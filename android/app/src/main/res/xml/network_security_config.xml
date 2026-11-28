@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 页面主路径走 https 拦截（不经过网络），下面是备用路径 127.0.0.1 环回 http 需要的许可。
+     为了不让明文限制成为"白屏"的隐藏原因，这里统一放行明文；App 只会访问
+     127.0.0.1 的本地资源服务，外部流量（api.deepseek.com）仍然走 HTTPS。 -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

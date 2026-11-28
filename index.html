@@ -1,1 +1,21 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>API 使用 demo</title><meta content="0.1.2" name="application-version"><script defer src="static/js/main.6fd9c886.js"></script><link href="static/css/main.27198ffe.css" rel="stylesheet"></head><body><div id="root"></div></body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <title>DeepSeek</title>
+    <meta content="0.1.0" name="application-version" />
+    <!-- 老内核（Android System WebView 83 等）缺失的运行时 API 兜底；新内核上是空操作 -->
+    <script src="static/js/compat-polyfills.js"></script>
+    <script defer src="static/js/main.6fd9c886.js"></script>
+    <link href="static/css/main.27198ffe.css" rel="stylesheet" />
+    <!-- 纯黑白主题 + 移动端适配：仅样式覆盖，不改动功能代码 -->
+    <link href="static/css/mono.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

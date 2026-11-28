@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- light -->
+    <color name="window_bg">#FFFFFFFF</color>
+    <color name="window_bg_dark">#FF000000</color>
+</resources>
